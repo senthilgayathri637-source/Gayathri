@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ReachMe - Privacy Policy</title>
+  <style>
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f3f7f6; color: #0e2328; line-height: 1.6; padding: 24px 16px 48px; }
+    .wrap { max-width: 720px; margin: 0 auto; background: #fff; border: 1px solid #d5e0df; border-radius: 18px; padding: 26px; }
+    h1 { margin-top: 0; color: #0a4450; }
+    h2 { margin-top: 22px; font-size: 1.1rem; color: #0a4450; }
+    .warn { background: #ffdad6; color: #410002; padding: 10px 14px; border-radius: 12px; margin-bottom: 16px; font-size: 0.92rem; }
+    a { color: #0a4450; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>ReachMe Privacy Policy</h1>
+    <p><strong>Effective Date:</strong> December 31, 2026 · <strong>Version:</strong> 1.0<br />
+    <strong>Developer:</strong> ReachMe Safety Technologies · <strong>Contact:</strong> <a href="mailto:support@reachme-safety.example">support@reachme-safety.example</a></p>
+    <div class="warn"><strong>Important:</strong> ReachMe is not a replacement for official emergency services.</div>
+
+    <h2>1. Information We Collect</h2>
+    <ul>
+      <li><strong>Account Information:</strong> Display name, email address, and Firebase Auth user ID via Google Sign-In (and Sign in with Apple on iOS).</li>
+      <li><strong>Trusted Contacts:</strong> Names, phone numbers, relationship labels, and fallback priority order that you provide.</li>
+      <li><strong>Messages, Heartbeats &amp; Check-Ins:</strong> Short check-in messages, situation mode, delivery status, and timestamps.</li>
+      <li><strong>Optional Location:</strong> Collected only when you explicitly opt in. Foreground-only by default; background location requires separate SOS/family-safety consent.</li>
+      <li><strong>Safety Reports &amp; Blocks:</strong> Block flags and abuse reports you submit inside ReachMe.</li>
+    </ul>
+
+    <h2>2. Permissions &amp; Backend Messaging</h2>
+    <p>ReachMe never requests <code>READ_SMS</code>, <code>SEND_SMS</code>, <code>RECEIVE_SMS</code>, or call-log permissions on Android. Fallback SMS and Voice calls are sent exclusively by ReachMe's backend server (Twilio / MSG91) over TLS. Messages to switched-off or offline phones are queued securely and are not delivered instantly.</p>
+
+    <h2>3. Security</h2>
+    <p>All traffic uses HTTPS/TLS 1.2+ (cleartext HTTP disabled). Stored check-in payloads are encrypted on device with Android Keystore AES-256-GCM and isolated per user account in Cloud Firestore.</p>
+
+    <h2>4. Data Sharing &amp; Deletion</h2>
+    <p>ReachMe does not sell user data or use third-party advertising trackers. Delete your account and all data anytime in ReachMe under <em>Settings &gt; "Delete my ReachMe account"</em> or at <a href="delete-account.html">ReachMe - Delete Account</a>.</p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<resources>
+    <string name="app_name">ReachMe</string>
+    <string name="reachme_tagline">Reach the people who matter, online or offline.</string>
+    <string name="reachme_developer_name">ReachMe Safety Technologies</string>
+    <string name="reachme_support_email">support@reachme-safety.example</string>
+    <string name="reachme_emergency_disclaimer">ReachMe is not a replacement for official emergency services.</string>
+    <string name="reachme_queued_notice">Messages to switched-off or offline phones are queued securely and are not delivered instantly.</string>
+    <string name="reachme_encryption_notice">Protected in transit with TLS 1.2+ and at rest with AES-256-GCM device encryption.</string>
+    <string name="reachme_consent_title">Welcome to ReachMe</string>
+    <string name="reachme_consent_body">ReachMe helps you stay connected with trusted contacts using fallback channels, situation modes, heartbeats, check-ins, and optional nearby relay.</string>
+    <string name="reachme_agree_continue">Agree &amp; Continue</string>
+    <string name="reachme_decline">Decline</string>
+    <string name="reachme_sign_in_google">Sign in with Google</string>
+    <string name="reachme_delete_account_label">Delete my ReachMe account</string>
+    <string name="reachme_delete_account_warning">This permanently deletes your ReachMe profile, trusted contacts, fallback chain, check-in history, safety reports, and local encrypted data. This cannot be undone.</string>
+    <string name="reachme_notif_channel_urgent_name">ReachMe Urgent Alerts</string>
+    <string name="reachme_notif_channel_urgent_desc">High-priority check-in alerts, fallback notifications, and heartbeat reminders from ReachMe.</string>
+    <string name="reachme_notif_channel_mesh_name">ReachMe Nearby Relay</string>
+    <string name="reachme_notif_channel_mesh_desc">Shows when ReachMe Nearby Mesh Relay is actively scanning or relaying encrypted messages.</string>
+    <string name="reachme_mesh_notif_title">ReachMe Nearby Relay Active</string>
+    <string name="reachme_mesh_notif_body">Listening for nearby ReachMe relays over Bluetooth. Tap Stop to turn off.</string>
+    <string name="reachme_stop_relay">Stop</string>
+    <string name="reachme_privacy_policy">Privacy Policy</string>
+    <string name="reachme_terms_of_service">Terms of Service</string>
+    <string name="reachme_compliance_center">Store Compliance &amp; Safety</string>
+</resources>

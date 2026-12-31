@@ -1,0 +1,6 @@
+{
+  "name": "ReachMe",
+  "description": "ReachMe personal safety and fallback contact app with trusted contacts, situation modes, heartbeat check-ins, nearby messaging, and Google Play and App Store compliance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,108 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "ReachMe user safety profile, consent state, and situation preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "Display name shown in ReachMe." },
+        "email": { "type": "string", "description": "Optional email from Google Sign-In." },
+        "situationMode": {
+          "type": "string",
+          "enum": ["NORMAL", "TRAVEL", "COMMUTE", "QUIET", "EMERGENCY_PREP"],
+          "description": "Active ReachMe situation mode."
+        },
+        "heartbeatIntervalMinutes": { "type": "integer", "description": "Minutes between check-in heartbeats." },
+        "lastHeartbeatAt": { "type": "string", "format": "date-time", "description": "Last heartbeat server timestamp." },
+        "locationSharingEnabled": { "type": "boolean", "description": "Opt-in foreground location sharing flag." },
+        "sosBackgroundConsent": { "type": "boolean", "description": "Explicit user consent for SOS background location." },
+        "privacyPolicyVersion": { "type": "string", "description": "Accepted ReachMe privacy policy version." },
+        "termsAcceptedAt": { "type": "string", "format": "date-time", "description": "Timestamp when ReachMe terms were accepted." },
+        "blockedContactIds": { "type": "array", "description": "Bounded list of blocked contact identifiers." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation time written via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last update time written via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "situationMode", "heartbeatIntervalMinutes", "locationSharingEnabled", "sosBackgroundConsent", "privacyPolicyVersion", "createdAt", "updatedAt"]
+    },
+    "TrustedContact": {
+      "title": "TrustedContact",
+      "description": "A trusted contact in the user's ReachMe fallback chain.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "name": { "type": "string", "description": "Contact display name." },
+        "phoneNumber": { "type": "string", "description": "Contact phone number used by backend SMS/voice fallback." },
+        "relationship": { "type": "string", "description": "Relationship label (e.g., Family, Neighbor)." },
+        "priorityOrder": { "type": "integer", "description": "Fallback chain order (1 is contacted first)." },
+        "channels": { "type": "array", "description": "Allowed fallback channels (PUSH, SMS, VOICE, MESH)." },
+        "blocked": { "type": "boolean", "description": "Whether this contact is blocked by the user." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation time written via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last update time written via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "name", "phoneNumber", "priorityOrder", "channels", "blocked", "createdAt", "updatedAt"]
+    },
+    "CheckInEvent": {
+      "title": "CheckInEvent",
+      "description": "Check-in, heartbeat, or offline queued message record in ReachMe.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "message": { "type": "string", "description": "Check-in message text." },
+        "situationMode": {
+          "type": "string",
+          "enum": ["NORMAL", "TRAVEL", "COMMUTE", "QUIET", "EMERGENCY_PREP"],
+          "description": "Situation mode at send time."
+        },
+        "deliveryStatus": {
+          "type": "string",
+          "enum": ["DELIVERED", "QUEUED_OFFLINE", "FALLBACK_SMS_REQUESTED", "FALLBACK_VOICE_REQUESTED", "MESH_RELAYED"],
+          "description": "Honest delivery state noting queued messages for offline phones."
+        },
+        "channel": {
+          "type": "string",
+          "enum": ["PUSH", "SMS", "VOICE", "MESH"],
+          "description": "Delivery channel used."
+        },
+        "locationLabel": { "type": "string", "description": "Optional coarse location label when opted in." },
+        "encryptedPayload": { "type": "string", "description": "Optional AES-GCM encrypted payload stored on device/cloud." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation time written via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last update time written via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "message", "situationMode", "deliveryStatus", "channel", "createdAt", "updatedAt"]
+    },
+    "SafetyReport": {
+      "title": "SafetyReport",
+      "description": "Abuse/harassment report submitted by a ReachMe user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Reporter Firebase Auth UID." },
+        "targetContactId": { "type": "string", "description": "Reported contact identifier." },
+        "targetName": { "type": "string", "description": "Reported contact display name." },
+        "reason": { "type": "string", "enum": ["HARASSMENT", "SPAM", "IMPERSONATION", "OTHER"] },
+        "details": { "type": "string", "description": "Optional explanation from reporter." },
+        "status": { "type": "string", "enum": ["SUBMITTED"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation time written via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "targetContactId", "targetName", "reason", "details", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only ReachMe profile, situation mode, and consent settings."
+    },
+    "/users/{userId}/contacts/{contactId}": {
+      "schema": { "$ref": "#/entities/TrustedContact" },
+      "description": "Owner-only trusted contacts forming the fallback chain."
+    },
+    "/users/{userId}/checkins/{checkinId}": {
+      "schema": { "$ref": "#/entities/CheckInEvent" },
+      "description": "Owner-only check-in, heartbeat, and queued offline message log."
+    },
+    "/users/{userId}/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/SafetyReport" },
+      "description": "Owner-only abuse and safety reports submitted inside ReachMe."
+    }
+  }
+}

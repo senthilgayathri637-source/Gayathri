@@ -1,0 +1,222 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidSituationMode(mode) {
+      return mode in ['NORMAL', 'TRAVEL', 'COMMUTE', 'QUIET', 'EMERGENCY_PREP'];
+    }
+
+    function isValidChannel(channel) {
+      return channel in ['PUSH', 'SMS', 'VOICE', 'MESH'];
+    }
+
+    function isValidDeliveryStatus(status) {
+      return status in ['DELIVERED', 'QUEUED_OFFLINE', 'FALLBACK_SMS_REQUESTED', 'FALLBACK_VOICE_REQUESTED', 'MESH_RELAYED'];
+    }
+
+    function isValidReportReason(reason) {
+      return reason in ['HARASSMENT', 'SPAM', 'IMPERSONATION', 'OTHER'];
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.userId == userId &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
+        (!('email' in data) || (data.email is string && data.email.size() <= 120)) &&
+        isValidSituationMode(data.situationMode) &&
+        data.heartbeatIntervalMinutes is int &&
+        data.heartbeatIntervalMinutes >= 5 &&
+        data.heartbeatIntervalMinutes <= 1440 &&
+        (!('lastHeartbeatAt' in data) || isValidTimestamp(data.lastHeartbeatAt)) &&
+        data.locationSharingEnabled is bool &&
+        data.sosBackgroundConsent is bool &&
+        data.privacyPolicyVersion is string &&
+        data.privacyPolicyVersion.size() >= 1 &&
+        data.privacyPolicyVersion.size() <= 20 &&
+        (!('termsAcceptedAt' in data) || isValidTimestamp(data.termsAcceptedAt)) &&
+        (!('blockedContactIds' in data) || (
+          data.blockedContactIds is list &&
+          data.blockedContactIds.size() <= 100 &&
+          (data.blockedContactIds.size() == 0 || data.blockedContactIds[0] is string)
+        )) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidTrustedContact(data, userId) {
+      return data.userId == userId &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 80 &&
+        data.phoneNumber is string && data.phoneNumber.size() >= 3 && data.phoneNumber.size() <= 30 &&
+        (!('relationship' in data) || (data.relationship is string && data.relationship.size() <= 40)) &&
+        data.priorityOrder is int && data.priorityOrder >= 1 && data.priorityOrder <= 20 &&
+        data.channels is list && data.channels.size() >= 1 && data.channels.size() <= 4 &&
+        data.channels.hasOnly(['PUSH', 'SMS', 'VOICE', 'MESH']) &&
+        data.blocked is bool &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidCheckInEvent(data, userId) {
+      return data.userId == userId &&
+        data.message is string && data.message.size() >= 1 && data.message.size() <= 400 &&
+        isValidSituationMode(data.situationMode) &&
+        isValidDeliveryStatus(data.deliveryStatus) &&
+        isValidChannel(data.channel) &&
+        (!('locationLabel' in data) || (data.locationLabel is string && data.locationLabel.size() <= 120)) &&
+        (!('encryptedPayload' in data) || (data.encryptedPayload is string && data.encryptedPayload.size() <= 2000)) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidSafetyReport(data, userId) {
+      return data.userId == userId &&
+        data.targetContactId is string && data.targetContactId.size() >= 1 && data.targetContactId.size() <= 128 &&
+        data.targetName is string && data.targetName.size() >= 1 && data.targetName.size() <= 80 &&
+        isValidReportReason(data.reason) &&
+        data.details is string && data.details.size() <= 500 &&
+        data.status == 'SUBMITTED' &&
+        isValidTimestamp(data.createdAt);
+    }
+
+    // Owner-only ReachMe user profile (PII isolated per userId)
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+        isValidId(userId) &&
+        incoming().keys().hasAll([
+          'userId', 'displayName', 'situationMode', 'heartbeatIntervalMinutes',
+          'locationSharingEnabled', 'sosBackgroundConsent', 'privacyPolicyVersion',
+          'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'userId', 'displayName', 'email', 'situationMode', 'heartbeatIntervalMinutes',
+          'lastHeartbeatAt', 'locationSharingEnabled', 'sosBackgroundConsent',
+          'privacyPolicyVersion', 'termsAcceptedAt', 'blockedContactIds',
+          'createdAt', 'updatedAt'
+        ]) &&
+        isValidUserProfile(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+        isValidId(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName', 'email', 'situationMode', 'heartbeatIntervalMinutes',
+          'lastHeartbeatAt', 'locationSharingEnabled', 'sosBackgroundConsent',
+          'privacyPolicyVersion', 'termsAcceptedAt', 'blockedContactIds', 'updatedAt'
+        ]);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      // Trusted contacts forming the fallback chain
+      match /contacts/{contactId} {
+        allow get: if isOwner(userId) && isValidId(contactId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(contactId) &&
+          incoming().keys().hasAll([
+            'userId', 'name', 'phoneNumber', 'priorityOrder',
+            'channels', 'blocked', 'createdAt', 'updatedAt'
+          ]) &&
+          incoming().keys().hasOnly([
+            'userId', 'name', 'phoneNumber', 'relationship',
+            'priorityOrder', 'channels', 'blocked', 'createdAt', 'updatedAt'
+          ]) &&
+          isValidTrustedContact(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+          isValidId(contactId) &&
+          isValidTrustedContact(incoming(), userId) &&
+          incoming().userId == existing().userId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'name', 'phoneNumber', 'relationship', 'priorityOrder',
+            'channels', 'blocked', 'updatedAt'
+          ]);
+
+        allow delete: if isOwner(userId) && isValidId(contactId);
+      }
+
+      // Check-ins, heartbeats, and queued offline messages
+      match /checkins/{checkinId} {
+        allow get: if isOwner(userId) && isValidId(checkinId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(checkinId) &&
+          incoming().keys().hasAll([
+            'userId', 'message', 'situationMode', 'deliveryStatus',
+            'channel', 'createdAt', 'updatedAt'
+          ]) &&
+          incoming().keys().hasOnly([
+            'userId', 'message', 'situationMode', 'deliveryStatus',
+            'channel', 'locationLabel', 'encryptedPayload', 'createdAt', 'updatedAt'
+          ]) &&
+          isValidCheckInEvent(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+          isValidId(checkinId) &&
+          isValidCheckInEvent(incoming(), userId) &&
+          incoming().userId == existing().userId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'deliveryStatus', 'channel', 'updatedAt'
+          ]);
+
+        allow delete: if isOwner(userId) && isValidId(checkinId);
+      }
+
+      // Safety & abuse reports (immutable after submission, deletable on account deletion)
+      match /reports/{reportId} {
+        allow get: if isOwner(userId) && isValidId(reportId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(reportId) &&
+          incoming().keys().hasAll([
+            'userId', 'targetContactId', 'targetName', 'reason',
+            'details', 'status', 'createdAt'
+          ]) &&
+          incoming().keys().hasOnly([
+            'userId', 'targetContactId', 'targetName', 'reason',
+            'details', 'status', 'createdAt'
+          ]) &&
+          isValidSafetyReport(incoming(), userId);
+
+        allow update: if false;
+        allow delete: if isOwner(userId) && isValidId(reportId);
+      }
+    }
+  }
+}

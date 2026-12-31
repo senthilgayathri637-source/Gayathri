@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Copy these keys into your iOS target's Info.plist -->
+<plist version="1.0">
+<dict>
+    <key>CFBundleDisplayName</key>
+    <string>ReachMe</string>
+    <key>CFBundleName</key>
+    <string>ReachMe</string>
+
+    <!-- Only push notifications (remote-notification) + background fetch (fetch) -->
+    <key>UIBackgroundModes</key>
+    <array>
+        <string>remote-notification</string>
+        <string>fetch</string>
+    </array>
+
+    <!-- Explicit usage strings mentioning ReachMe for every permission -->
+    <key>NSContactsUsageDescription</key>
+    <string>ReachMe uses Contacts only when you choose to quickly add a trusted contact to your fallback chain. You can decline and enter contacts manually.</string>
+
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>ReachMe attaches your location only when you opt into location sharing and send a check-in. You can revoke this anytime in ReachMe Settings.</string>
+
+    <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+    <string>ReachMe uses background location only if you explicitly enable SOS/family-safety mode. It remains off by default and is revocable anytime.</string>
+
+    <key>NSBluetoothAlwaysUsageDescription</key>
+    <string>ReachMe uses Bluetooth to discover and relay encrypted messages with nearby ReachMe devices when cellular or Wi-Fi is unavailable.</string>
+
+    <key>NSBluetoothPeripheralUsageDescription</key>
+    <string>ReachMe advertises a short encrypted relay beacon over Bluetooth so nearby ReachMe trusted contacts can exchange offline check-ins.</string>
+
+    <key>NSUserTrackingUsageDescription</key>
+    <string>ReachMe does not track you across other companies' apps or websites.</string>
+</dict>
+</plist>

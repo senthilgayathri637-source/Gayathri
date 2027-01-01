@@ -5,10 +5,12 @@ import android.content.Context
 import android.content.Intent
 
 object ReachMeShareHelper {
+    const val WEBSITE_URL = "https://reachme-safety.example"
+
     const val INVITE_MESSAGE =
         "Join me on ReachMe—it's free for everyone with no ads or subscription. " +
-            "Just create your ReachMe profile to stay connected with trusted contacts, " +
-            "fallback alerts, situation modes, heartbeats, and check-ins. " +
+            "Download & learn more at $WEBSITE_URL — just create your ReachMe profile to stay " +
+            "connected with trusted contacts, fallback alerts, situation modes, heartbeats, and check-ins. " +
             "(Note: ReachMe is not a replacement for official emergency services.)"
 
     fun shareInvite(context: Context): Result<Unit> {

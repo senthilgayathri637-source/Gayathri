@@ -4,39 +4,96 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>ReachMe - Privacy Policy</title>
-  <style>
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f3f7f6; color: #0e2328; line-height: 1.6; padding: 24px 16px 48px; }
-    .wrap { max-width: 720px; margin: 0 auto; background: #fff; border: 1px solid #d5e0df; border-radius: 18px; padding: 26px; }
-    h1 { margin-top: 0; color: #0a4450; }
-    h2 { margin-top: 22px; font-size: 1.1rem; color: #0a4450; }
-    .warn { background: #ffdad6; color: #410002; padding: 10px 14px; border-radius: 12px; margin-bottom: 16px; font-size: 0.92rem; }
-    a { color: #0a4450; }
-  </style>
+  <meta name="description" content="Privacy Policy for ReachMe by ReachMe Safety Technologies." />
+  <link rel="icon" type="image/png" href="assets/reachme-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="wrap">
-    <h1>ReachMe Privacy Policy</h1>
-    <p><strong>Effective Date:</strong> December 31, 2026 · <strong>Version:</strong> 1.0<br />
-    <strong>Developer:</strong> ReachMe Safety Technologies · <strong>Contact:</strong> <a href="mailto:support@reachme-safety.example">support@reachme-safety.example</a></p>
-    <div class="warn"><strong>Important:</strong> ReachMe is not a replacement for official emergency services.</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-icon" src="assets/reachme-icon.png" alt="ReachMe logo" width="36" height="36" />
+        <span>ReachMe</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#download">Download APK</a>
+        <a href="privacy-policy.html" class="active" aria-current="page">Privacy</a>
+        <a href="terms-of-service.html">Terms</a>
+        <a href="delete-account.html">Delete Account</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer" data-nav-toggle>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+    <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile navigation" data-mobile-drawer>
+      <a href="index.html">Home</a>
+      <a href="index.html#download">Download APK</a>
+      <a href="privacy-policy.html" class="active" aria-current="page">Privacy Policy</a>
+      <a href="terms-of-service.html">Terms of Service</a>
+      <a href="delete-account.html">Delete Account</a>
+    </nav>
+  </header>
 
-    <h2>1. Information We Collect</h2>
-    <ul>
-      <li><strong>Account Information:</strong> Display name, email address, and Firebase Auth user ID via Google Sign-In (and Sign in with Apple on iOS).</li>
-      <li><strong>Trusted Contacts:</strong> Names, phone numbers, relationship labels, and fallback priority order that you provide.</li>
-      <li><strong>Messages, Heartbeats &amp; Check-Ins:</strong> Short check-in messages, situation mode, delivery status, and timestamps.</li>
-      <li><strong>Optional Location:</strong> Collected only when you explicitly opt in. Foreground-only by default; background location requires separate SOS/family-safety consent.</li>
-      <li><strong>Safety Reports &amp; Blocks:</strong> Block flags and abuse reports you submit inside ReachMe.</li>
-    </ul>
+  <main class="page-main">
+    <div class="container-narrow">
+      <article class="page-card">
+        <h1>ReachMe Privacy Policy</h1>
+        <p class="meta-line">
+          <strong>Effective Date:</strong> December 31, 2026 · <strong>Version:</strong> 1.0<br />
+          <strong>Developer:</strong> ReachMe Safety Technologies · <strong>Contact:</strong>
+          <a href="mailto:support@reachme-safety.example">support@reachme-safety.example</a>
+        </p>
 
-    <h2>2. Permissions &amp; Backend Messaging</h2>
-    <p>ReachMe never requests <code>READ_SMS</code>, <code>SEND_SMS</code>, <code>RECEIVE_SMS</code>, or call-log permissions on Android. Fallback SMS and Voice calls are sent exclusively by ReachMe's backend server (Twilio / MSG91) over TLS. Messages to switched-off or offline phones are queued securely and are not delivered instantly.</p>
+        <div class="disclaimer-banner" role="note">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 9v4m0 4h.01" />
+            <path d="M10.3 3.9 2.2 18a2 2 0 0 0 1.7 3h16.2a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" />
+          </svg>
+          <span><strong>Important:</strong> ReachMe is not a replacement for official emergency services.</span>
+        </div>
 
-    <h2>3. Security</h2>
-    <p>All traffic uses HTTPS/TLS 1.2+ (cleartext HTTP disabled). Stored check-in payloads are encrypted on device with Android Keystore AES-256-GCM and isolated per user account in Cloud Firestore.</p>
+        <h2>1. Information We Collect</h2>
+        <ul>
+          <li><strong>Account Information:</strong> Display name, email address, and Firebase Auth user ID via Google Sign-In (and Sign in with Apple on iOS).</li>
+          <li><strong>Trusted Contacts:</strong> Names, phone numbers, relationship labels, and fallback priority order that you provide.</li>
+          <li><strong>Messages, Heartbeats &amp; Check-Ins:</strong> Short check-in messages, situation mode, delivery status, and timestamps.</li>
+          <li><strong>Optional Location:</strong> Collected only when you explicitly opt in. Foreground-only by default; background location requires separate SOS/family-safety consent.</li>
+          <li><strong>Safety Reports &amp; Blocks:</strong> Block flags and abuse reports you submit inside ReachMe.</li>
+        </ul>
 
-    <h2>4. Data Sharing &amp; Deletion</h2>
-    <p>ReachMe does not sell user data or use third-party advertising trackers. Delete your account and all data anytime in ReachMe under <em>Settings &gt; "Delete my ReachMe account"</em> or at <a href="delete-account.html">ReachMe - Delete Account</a>.</p>
-  </div>
+        <h2>2. Permissions &amp; Backend Messaging</h2>
+        <p>ReachMe never requests <code class="mono">READ_SMS</code>, <code class="mono">SEND_SMS</code>, <code class="mono">RECEIVE_SMS</code>, or call-log permissions on Android. Fallback SMS and Voice calls are sent exclusively by ReachMe's backend server (Twilio / MSG91) over TLS. Messages to switched-off or offline phones are queued securely and are not delivered instantly.</p>
+
+        <h2>3. Security</h2>
+        <p>All traffic uses HTTPS/TLS 1.2+ (cleartext HTTP disabled). Stored check-in payloads are encrypted on device with Android Keystore AES-256-GCM and isolated per user account in Cloud Firestore.</p>
+
+        <h2>4. Data Sharing &amp; Deletion</h2>
+        <p>ReachMe does not sell user data or use third-party advertising trackers. Delete your account and all data anytime in ReachMe under <em>Settings &gt; "Delete my ReachMe account"</em> or at <a href="delete-account.html">ReachMe - Delete Account</a>.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms-of-service.html">Terms of Service</a>
+          <a href="delete-account.html">Delete Account</a>
+        </div>
+        <p class="footer-note">
+          © <span id="currentYear">2026</span> ReachMe Safety Technologies ·
+          <a href="mailto:support@reachme-safety.example">support@reachme-safety.example</a>
+        </p>
+      </div>
+      <div class="footer-note">ReachMe is not a replacement for official emergency services.</div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>

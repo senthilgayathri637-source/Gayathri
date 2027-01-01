@@ -199,18 +199,18 @@ fun StoreComplianceScreen(
             ),
             PublishStep(
                 "host_web",
-                "Host Privacy, Terms & Delete Account pages ($0 free)",
-                "Deploy compliance/web/*.html free on GitHub Pages or Firebase Hosting (Spark plan) over HTTPS."
+                "Host the ReachMe website bundle ($0 free)",
+                "Deploy compliance/web/ (landing page, APK download, Privacy, Terms & Delete Account) free on GitHub Pages or Firebase Hosting Spark."
             ),
             PublishStep(
                 "export_apk",
                 "Export the free Android APK",
-                "Export the APK from AI Studio's menu or build locally with ./gradlew :app:assembleRelease."
+                "Export the APK from AI Studio's Settings menu and drop it into compliance/web/downloads/reachme-latest.apk (or GitHub Releases)."
             ),
             PublishStep(
                 "share_apk",
-                "Share your download link ($0, no store fee)",
-                "Upload the APK to GitHub Releases, Google Drive, or your website and share it with Invite to ReachMe."
+                "Share your ReachMe website link ($0)",
+                "Replace https://reachme-safety.example with your live website URL so Invite to ReachMe sends people straight to your APK download page."
             ),
             PublishStep(
                 "firebase_sha1",

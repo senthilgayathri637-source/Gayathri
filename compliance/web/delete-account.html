@@ -4,133 +4,119 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>ReachMe - Delete Account</title>
-  <style>
-    :root {
-      --bg: #f3f7f6;
-      --surface: #ffffff;
-      --primary: #0a4450;
-      --accent: #0b8765;
-      --ink: #0e2328;
-      --muted: #425b60;
-      --danger: #ba1a1a;
-      --danger-bg: #ffdad6;
-      --border: #d5e0df;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.55;
-      padding: 24px 16px 48px;
-    }
-    .wrap { max-width: 720px; margin: 0 auto; }
-    header {
-      display: flex; align-items: center; gap: 14px;
-      margin-bottom: 20px;
-    }
-    .badge {
-      width: 48px; height: 48px; border-radius: 14px;
-      background: var(--primary); color: #34d399;
-      display: grid; place-items: center; font-weight: 800; font-size: 20px;
-    }
-    h1 { margin: 0; font-size: 1.7rem; letter-spacing: -0.02em; }
-    .sub { color: var(--muted); font-size: 0.95rem; margin: 2px 0 0; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 18px; padding: 22px; margin-bottom: 16px;
-    }
-    .warn {
-      background: var(--danger-bg); border: 1px solid rgba(186,26,26,.28);
-      color: #410002; border-radius: 14px; padding: 12px 14px; font-size: 0.92rem;
-      margin-bottom: 16px;
-    }
-    label { display: block; font-weight: 600; font-size: 0.9rem; margin: 12px 0 6px; }
-    input, textarea, select {
-      width: 100%; padding: 11px 12px; border-radius: 10px;
-      border: 1px solid var(--border); font: inherit; background: #fff; color: var(--ink);
-    }
-    button {
-      margin-top: 16px; width: 100%; padding: 13px 16px;
-      border: 0; border-radius: 12px; font-weight: 700; font-size: 1rem;
-      background: var(--danger); color: #fff; cursor: pointer;
-    }
-    button:hover { opacity: 0.94; }
-    .confirm {
-      display: none; margin-top: 14px; padding: 14px;
-      border-radius: 12px; background: #d1fae5; color: #072b33; font-size: 0.92rem;
-    }
-    ul { padding-left: 18px; margin: 8px 0; color: var(--muted); }
-    footer { text-align: center; font-size: 0.85rem; color: var(--muted); margin-top: 24px; }
-    a { color: var(--primary); }
-  </style>
+  <meta name="description" content="Request deletion of your ReachMe account and all associated data without installing the app." />
+  <link rel="icon" type="image/png" href="assets/reachme-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="badge" aria-hidden="true">R</div>
-      <div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-icon" src="assets/reachme-icon.png" alt="ReachMe logo" width="36" height="36" />
+        <span>ReachMe</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#download">Download APK</a>
+        <a href="privacy-policy.html">Privacy</a>
+        <a href="terms-of-service.html">Terms</a>
+        <a href="delete-account.html" class="active" aria-current="page">Delete Account</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer" data-nav-toggle>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+    <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile navigation" data-mobile-drawer>
+      <a href="index.html">Home</a>
+      <a href="index.html#download">Download APK</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms-of-service.html">Terms of Service</a>
+      <a href="delete-account.html" class="active" aria-current="page">Delete Account</a>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <div class="container-narrow">
+      <div class="disclaimer-banner" role="note" style="margin-bottom:18px;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 9v4m0 4h.01" />
+          <path d="M10.3 3.9 2.2 18a2 2 0 0 0 1.7 3h16.2a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" />
+        </svg>
+        <span><strong>Emergency Disclaimer:</strong> ReachMe is not a replacement for official emergency services (911 / 112 / 999).</span>
+      </div>
+
+      <article class="page-card">
         <h1>ReachMe - Delete Account</h1>
-        <p class="sub">Developer: ReachMe Safety Technologies · No app installation required</p>
+        <p class="meta-line">Developer: ReachMe Safety Technologies · No app installation required</p>
+
+        <h2>How to delete your ReachMe account and data</h2>
+        <p>You can delete your <strong>ReachMe</strong> account in either of two ways:</p>
+        <ul>
+          <li><strong>In the ReachMe app:</strong> Open <em>Settings &gt; "Delete my ReachMe account"</em> and confirm. Your account, trusted contacts, fallback chain, check-ins, safety reports, and local encrypted data are deleted immediately.</li>
+          <li><strong>Without installing the app:</strong> Submit the verification request form below, or email <a href="mailto:support@reachme-safety.example?subject=ReachMe%20-%20Delete%20Account%20Request">support@reachme-safety.example</a> from the email linked to your ReachMe account.</li>
+        </ul>
+
+        <h3>Data deleted</h3>
+        <ul>
+          <li>ReachMe profile (display name, email, Auth UID, situation mode, consent records)</li>
+          <li>Trusted contacts and fallback chain ordering</li>
+          <li>Check-in, heartbeat, and queued offline message records</li>
+          <li>Safety reports and blocked-contact preferences</li>
+        </ul>
+
+        <p><strong>Retention:</strong> Account data is erased immediately for in-app deletion and within <strong>7 business days</strong> for verified web/email requests. Minimal anonymized security logs required by law or abuse prevention are purged automatically within 30 days.</p>
+      </article>
+
+      <article class="page-card">
+        <h2>Request ReachMe Account Deletion</h2>
+        <form id="deleteForm">
+          <label class="form-label" for="email">ReachMe Account Email</label>
+          <input class="form-control" id="email" type="email" required placeholder="you@example.com" />
+
+          <label class="form-label" for="phone">Optional Phone Number linked to ReachMe</label>
+          <input class="form-control" id="phone" type="tel" placeholder="+1 555 0100" />
+
+          <label class="form-label" for="scope">Deletion Scope</label>
+          <select class="form-control" id="scope">
+            <option value="full">Delete entire ReachMe account and all associated data</option>
+            <option value="history">Delete check-ins &amp; queued messages only (keep account)</option>
+          </select>
+
+          <label class="form-label" for="notes">Verification note (optional)</label>
+          <textarea class="form-control" id="notes" rows="3" placeholder="Any details to help ReachMe Safety Technologies locate your account."></textarea>
+
+          <button class="btn-danger" type="submit">Submit ReachMe Deletion Request</button>
+        </form>
+        <div id="confirmation" class="confirm-box" role="status">
+          Thank you. Open your email client to send this signed verification request to
+          <strong>support@reachme-safety.example</strong>, or configure this form's
+          <code class="mono">POST /v1/account/delete-request</code> endpoint on your production HTTPS server.
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms-of-service.html">Terms of Service</a>
+          <a href="delete-account.html">Delete Account</a>
+        </div>
+        <p class="footer-note">
+          © <span id="currentYear">2026</span> ReachMe Safety Technologies ·
+          <a href="mailto:support@reachme-safety.example">support@reachme-safety.example</a>
+        </p>
       </div>
-    </header>
-
-    <div class="warn">
-      <strong>Emergency Disclaimer:</strong> ReachMe is not a replacement for official emergency services (911 / 112 / 999).
+      <div class="footer-note">ReachMe is not a replacement for official emergency services.</div>
     </div>
+  </footer>
 
-    <div class="card">
-      <h2>How to delete your ReachMe account and data</h2>
-      <p>You can delete your <strong>ReachMe</strong> account in either of two ways:</p>
-      <ul>
-        <li><strong>In the ReachMe app:</strong> Open <em>Settings &gt; "Delete my ReachMe account"</em> and confirm. Your account, trusted contacts, fallback chain, check-ins, safety reports, and local encrypted data are deleted immediately.</li>
-        <li><strong>Without installing the app:</strong> Submit the verification request form below, or email <a href="mailto:support@reachme-safety.example?subject=ReachMe%20-%20Delete%20Account%20Request">support@reachme-safety.example</a> from the email linked to your ReachMe account.</li>
-      </ul>
-      <h3>Data deleted</h3>
-      <ul>
-        <li>ReachMe profile (display name, email, Auth UID, situation mode, consent records)</li>
-        <li>Trusted contacts and fallback chain ordering</li>
-        <li>Check-in, heartbeat, and queued offline message records</li>
-        <li>Safety reports and blocked-contact preferences</li>
-      </ul>
-      <p><strong>Retention:</strong> Account data is erased immediately for in-app deletion and within <strong>7 business days</strong> for verified web/email requests. Minimal anonymized security logs required by law or payment/abuse prevention are purged automatically within 30 days.</p>
-    </div>
-
-    <div class="card">
-      <h2>Request ReachMe Account Deletion</h2>
-      <form id="deleteForm">
-        <label for="email">ReachMe Account Email</label>
-        <input id="email" type="email" required placeholder="you@example.com" />
-
-        <label for="phone">Optional Phone Number linked to ReachMe</label>
-        <input id="phone" type="tel" placeholder="+1 555 0100" />
-
-        <label for="scope">Deletion Scope</label>
-        <select id="scope">
-          <option value="full">Delete entire ReachMe account and all associated data</option>
-          <option value="history">Delete check-ins &amp; queued messages only (keep account)</option>
-        </select>
-
-        <label for="notes">Verification note (optional)</label>
-        <textarea id="notes" rows="3" placeholder="Any details to help ReachMe Safety Technologies locate your account."></textarea>
-
-        <button type="submit">Submit ReachMe Deletion Request</button>
-      </form>
-      <div id="confirmation" class="confirm" role="status">
-        Thank you. Open your email client to send this signed verification request to
-        <strong>support@reachme-safety.example</strong>, or configure this form's
-        <code>POST /v1/account/delete-request</code> endpoint on your production HTTPS server.
-      </div>
-    </div>
-
-    <footer>
-      <a href="privacy-policy.html">ReachMe Privacy Policy</a> ·
-      <a href="terms-of-service.html">ReachMe Terms of Service</a><br />
-      © ReachMe Safety Technologies
-    </footer>
-  </div>
-
+  <script src="app.js"></script>
   <script>
     document.getElementById("deleteForm").addEventListener("submit", function (e) {
       e.preventDefault();
